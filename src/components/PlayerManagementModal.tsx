@@ -71,8 +71,8 @@ export default function PlayerManagementModal({ isOpen, onClose, players, onAddP
 
         <div className="flex-1 flex flex-col space-y-4 overflow-hidden">
           {view === 'list' && (
-            <>
-              <div className="flex-1 space-y-2 overflow-y-auto min-h-0">
+            <div className="flex-1 space-y-4 overflow-y-auto min-h-0">
+              <div className="space-y-2">
                 {players.length === 0 ? (
                   <div className="text-center text-gray-400 py-8">
                     <p>No players added yet</p>
@@ -102,7 +102,7 @@ export default function PlayerManagementModal({ isOpen, onClose, players, onAddP
                       </div>
                       {player.totalGames > 0 && (
                         <div className="mt-2 bg-gray-800 rounded h-2 overflow-hidden">
-                          <div 
+                          <div
                             className="bg-gradient-to-r from-green-500 to-green-400 h-full"
                             style={{ width: `${(player.wins / player.totalGames) * 100}%` }}
                           />
@@ -113,7 +113,7 @@ export default function PlayerManagementModal({ isOpen, onClose, players, onAddP
                 )}
               </div>
 
-              <div className="flex gap-2 flex-shrink-0">
+              <div className="flex gap-2 pb-4">
                 <Button 
                   onClick={handleClose}
                   variant="outline"
@@ -128,62 +128,60 @@ export default function PlayerManagementModal({ isOpen, onClose, players, onAddP
                   ADD FIGHTER
                 </Button>
               </div>
-            </>
+            </div>
           )}
 
           {view === 'add' && (
-            <>
-              <div className="flex-1 space-y-4 overflow-y-auto min-h-0">
-                <div>
-                  <Label htmlFor="playerName" className="text-cyan-400 font-bold">
-                    PLAYER NAME
-                  </Label>
-                  <Input
-                    id="playerName"
-                    value={playerName}
-                    onChange={(e) => setPlayerName(e.target.value)}
-                    placeholder="Enter player name..."
-                    className="bg-gray-900 border-gray-600 text-white placeholder-gray-400 focus:border-cyan-400"
-                  />
-                </div>
+            <div className="flex-1 space-y-4 overflow-y-auto min-h-0">
+              <div>
+                <Label htmlFor="playerName" className="text-cyan-400 font-bold">
+                  PLAYER NAME
+                </Label>
+                <Input
+                  id="playerName"
+                  value={playerName}
+                  onChange={(e) => setPlayerName(e.target.value)}
+                  placeholder="Enter player name..."
+                  className="bg-gray-900 border-gray-600 text-white placeholder-gray-400 focus:border-cyan-400"
+                />
+              </div>
 
-                <div>
-                  <Label className="text-cyan-400 font-bold">SELECT CHARACTER</Label>
-                  <div className="grid grid-cols-2 gap-4 mt-4">
-                    {smashCharacters.map(character => (
-                      <div
-                        key={character.name}
-                        className="relative cursor-pointer transition-all transform hover:scale-105"
-                        onClick={() => setSelectedCharacter(character.name)}
-                      >
-                        {/* Character Card */}
-                        <div className={`bg-white rounded-lg overflow-hidden border-2 shadow-lg transition-all ${
-                          selectedCharacter === character.name
-                            ? 'border-cyan-400'
-                            : 'border-[#4c1c12]'
-                        }`}>
-                          {/* Character Image */}
-                          <div className="h-32 bg-gray-100 flex items-center justify-center">
-                            <img
-                              src={character.image}
-                              alt={character.name}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          {/* Character Name */}
-                          <div className="bg-white p-3">
-                            <p className="text-white font-bold text-sm text-center uppercase tracking-wide">
-                              {character.name}
-                            </p>
-                          </div>
+              <div>
+                <Label className="text-cyan-400 font-bold">SELECT CHARACTER</Label>
+                <div className="grid grid-cols-2 gap-4 mt-4">
+                  {smashCharacters.map(character => (
+                    <div
+                      key={character.name}
+                      className="relative cursor-pointer transition-all transform hover:scale-105"
+                      onClick={() => setSelectedCharacter(character.name)}
+                    >
+                      {/* Character Card */}
+                      <div className={`bg-white rounded-lg overflow-hidden border-2 shadow-lg transition-all ${
+                        selectedCharacter === character.name
+                          ? 'border-cyan-400'
+                          : 'border-[#4c1c12]'
+                      }`}>
+                        {/* Character Image */}
+                        <div className="h-32 bg-gray-100 flex items-center justify-center">
+                          <img
+                            src={character.image}
+                            alt={character.name}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        {/* Character Name */}
+                        <div className="bg-white p-3">
+                          <p className="text-white font-bold text-sm text-center uppercase tracking-wide">
+                            {character.name}
+                          </p>
                         </div>
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              <div className="flex gap-2 flex-shrink-0">
+              <div className="flex gap-2 pb-4">
                 <Button 
                   onClick={() => setView('list')}
                   variant="outline"
@@ -199,7 +197,7 @@ export default function PlayerManagementModal({ isOpen, onClose, players, onAddP
                   ADD FIGHTER
                 </Button>
               </div>
-            </>
+            </div>
           )}
         </div>
       </DialogContent>
